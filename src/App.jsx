@@ -112,107 +112,31 @@ function App() {
         ADMIN: [
             "Dashboard",
             "Employees",
-            "Internal Audits",
-            "External Audits",
-
-            "Fire Safety Inspections",
-            "Emergency & First Aid Inspections",
-            "Lifting & Material Handling Inspections",
-            "Industrial Equipment Inspections",
-            "Workplace Safety Inspections",
-            "Fire Mock Drill",
-            "Inspection Schedule & History",
+            "Inspections",
             "Corrective Actions / NC Tracking",
-
-            "Internal Training",
-            "External Training",
-            "Civil Defence Training",
-            "Training Schedule",
-            "Training Attendance",
-            "Employee Training History",
-            "Training Reports",
-
+            "Training",
+            "Fire Safety Inspections",
             "Incident Reporting",
-            "Accident / Near Miss",
-            "Investigation",
-            "Corrective & Preventive Actions",
-
-            "PPE Stock",
-            "Issue PPE to Employee",
-            "PPE Return",
-            "Employee PPE Profile",
-            "Employee PPE History",
-            "Pending PPE Returns",
-            "Damaged / Unusable PPE",
-            "PPE Reports",
-
-            "Item Registration",
-            "Stock Receiving",
+            "PPE",
             "Stock Balance",
-            "Stock Issuance",
             "Stock History",
-
-            "Monthly HSE Meeting",
-            "Meeting Schedule",
-            "Meeting Attendance",
-            "Minutes of Meeting",
-            "Action Tracker",
-            "Meeting Reports",
-
-            "HOD Approvals",
             "Reports & KPIs"
         ],
 
         HSE_TEAM: [
             "Dashboard",
             "Employees",
-            "Internal Audits",
-            "External Audits",
-
-            "Fire Safety Inspections",
-            "Emergency & First Aid Inspections",
-            "Lifting & Material Handling Inspections",
-            "Industrial Equipment Inspections",
-            "Workplace Safety Inspections",
-            "Fire Mock Drill",
-            "Inspection Schedule & History",
+            "Inspections",
             "Corrective Actions / NC Tracking",
-
-            "Internal Training",
-            "External Training",
-            "Civil Defence Training",
-            "Training Schedule",
-            "Training Attendance",
-            "Employee Training History",
-            "Training Reports",
-
+            "Training",
+            "Fire Safety Inspections",
             "Incident Reporting",
-            "Accident / Near Miss",
-            "Investigation",
-            "Corrective & Preventive Actions",
-
-            "PPE Stock",
-            "Issue PPE to Employee",
-            "PPE Return",
-            "Employee PPE Profile",
-            "Employee PPE History",
-            "Pending PPE Returns",
-            "Damaged / Unusable PPE",
-            "PPE Reports",
-
+            "PPE",
             "Item Registration",
             "Stock Receiving",
             "Stock Balance",
             "Stock Issuance",
             "Stock History",
-
-            "Monthly HSE Meeting",
-            "Meeting Schedule",
-            "Meeting Attendance",
-            "Minutes of Meeting",
-            "Action Tracker",
-            "Meeting Reports",
-
             "Reports & KPIs"
         ],
 
@@ -220,13 +144,8 @@ function App() {
             "Dashboard",
             "Employees",
             "HOD Approvals",
-
-            "Item Registration",
-            "Stock Receiving",
             "Stock Balance",
-            "Stock Issuance",
             "Stock History",
-
             "Reports & KPIs"
         ]
     };
@@ -417,6 +336,7 @@ function App() {
                 setActiveMenu={setActiveMenu}
                 currentUser={currentUser}
                 role={role}
+                allowedMenus={allowedMenus}
             />
 
             <div className="main-content">
