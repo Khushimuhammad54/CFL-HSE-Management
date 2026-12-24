@@ -46,8 +46,11 @@ The frontend menu is not a security boundary. Every permission must also be enfo
 
 ```bash
 npm ci
+cp .env.example .env.local
 npm run dev
 ```
+
+Update `VITE_API_BASE_URL` in `.env.local` when the backend is hosted somewhere other than `http://localhost:5001/api`.
 
 ### 2. Backend
 
@@ -71,7 +74,7 @@ Create the PostgreSQL database `cfl_hse_db`, then review and execute the SQL fil
 
 GitHub Actions workflow `.github/workflows/ci.yml` runs:
 - Frontend dependency installation, production build and ESLint.
-- Backend dependency installation and JavaScript syntax checks.
+- Backend dependency installation, ESLint and JavaScript syntax checks.
 
 A successful frontend build does not verify database connectivity, authentication, authorization, or end-to-end workflows.
 
