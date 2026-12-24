@@ -11,7 +11,6 @@ import pool from "./db.js";
 import authRoutes from "./routes/auth.js";
 import usersRoutes from "./routes/users.js";
 import employeesRoutes from "./routes/employees.js";
-import attendanceRoutes from "./routes/attendance.js";
 import itemsRoutes from "./routes/items.js";
 import locationsRoutes from "./routes/locations.js";
 import itemRegistrationsRoutes from "./routes/itemRegistrations.js";
@@ -21,8 +20,6 @@ import stockBalanceRoutes from "./routes/stockBalance.js";
 import stockIssuanceRoutes from "./routes/stockIssuance.js";
 import stockReportsRoutes from "./routes/stockReports.js";
 import departmentsRoutes from "./routes/departments.js";
-import leaveRoutes from "./routes/leaveRoutes.js";
-import overtimeRoutes from "./routes/overtimeRoutes.js";
 
 // =====================================
 // AUTHENTICATION MIDDLEWARE
@@ -72,33 +69,10 @@ app.use("/api/users", usersRoutes);
 app.use("/api/employees", employeesRoutes);
 
 // =====================================
-// ATTENDANCE MANAGEMENT
-// =====================================
-
-app.use("/api/attendance", attendanceRoutes);
-
-// =====================================
 // DEPARTMENT MANAGEMENT
 // =====================================
 
 app.use("/api/departments", departmentsRoutes);
-
-// =====================================
-// LEAVE MANAGEMENT
-// =====================================
-
-app.use(
-    "/api/leave",
-    verifyToken,
-    allowRoles("ADMIN", "HOD", "HSE_TEAM"),
-    leaveRoutes
-);
-
-// =====================================
-// OVERTIME MANAGEMENT
-// =====================================
-
-app.use("/api/overtime", overtimeRoutes);
 
 // =====================================
 // ITEM MASTER
@@ -242,11 +216,8 @@ app.listen(PORT, () => {
     console.log(`Auth API: http://localhost:${PORT}/api/auth`);
     console.log(`Users API: http://localhost:${PORT}/api/users`);
     console.log(`Employees API: http://localhost:${PORT}/api/employees`);
-    console.log(`Attendance API: http://localhost:${PORT}/api/attendance`);
     console.log(`Departments API: http://localhost:${PORT}/api/departments`);
 
-    console.log(`Leave Management API: http://localhost:${PORT}/api/leave`);
-    console.log(`Overtime Management API: http://localhost:${PORT}/api/overtime`);
 
     console.log(`Items API: http://localhost:${PORT}/api/items`);
     console.log(`Locations API: http://localhost:${PORT}/api/locations`);
