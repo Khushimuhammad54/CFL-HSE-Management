@@ -1,0 +1,153 @@
+
+.page-container {
+  padding: 25px;
+  width: 100%;
+  box-sizing: border-box;
+  color: #263449;
+}
+
+.page-container h2 {
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #172b4d;
+}
+
+.inventory-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+}
+
+.inventory-tabs button {
+  border: 1px solid #dce4ef;
+  background: #f5f7fb;
+  color: #334155;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.inventory-tabs button:hover {
+  background: #e8efff;
+  border-color: #8ba9e8;
+  color: #2456a6;
+}
+
+.page-container section {
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 15px;
+  box-shadow: 0 3px 12px rgba(20, 40, 70, 0.04);
+}
+
+.page-container section h3 {
+  font-size: 19px;
+  color: #243b5a;
+  margin: 0 0 20px;
+}
+
+.page-container table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.page-container th {
+  background: #f1f5fa;
+  color: #334155;
+  font-weight: 700;
+  padding: 14px;
+  border-bottom: 1px solid #dce4ef;
+  font-size: 13px;
+}
+
+.page-container td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #edf0f5;
+  color: #475569;
+  font-size: 14px;
+}
+
+.page-container tbody tr:hover {
+  background: #f8faff;
+}
+
+.page-container form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  max-width: 750px;
+}
+
+.page-container input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #d5deea;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.page-container input:focus {
+  border-color: #3975d7;
+  box-shadow: 0 0 0 3px rgba(57, 117, 215, 0.12);
+}
+
+.page-container form button {
+  padding: 12px 22px;
+  background: #245db5;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.page-container form button:hover {
+  background: #19488f;
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 15px;
+  }
+
+  .inventory-tabs {
+    flex-direction: column;
+  }
+
+  .inventory-tabs button {
+    width: 100%;
+  }
+
+  .page-container section {
+    overflow-x: auto;
+    padding: 15px;
+  }
+
+  .page-container table {
+    min-width: 600px;
+  }
+
+  .page-container form {
+    flex-direction: column;
+  }
+
+  .page-container form input,
+  .page-container form button {
+    width: 100%;
+  }
+}
