@@ -2,46 +2,89 @@
 
 A dedicated Health, Safety and Environment (HSE) management application for Combined Fabrics Limited.
 
-## Project scope
+## Repository
 
-This repository is the HSE-only successor workspace. The existing `Hse-Management` repository is retained unchanged as the source/reference project.
+- HSE-only repository: https://github.com/Khushimuhammad54/CFL-HSE-Management
+- Source/reference repository: https://github.com/Khushimuhammad54/Hse-Management
+- The source repository is retained unchanged. Do not copy its tracked `.env` file or commit credentials.
 
-### HSE modules to retain or migrate
+## HSE scope
+
 - HSE dashboard and KPI reporting
-- Employee directory/reference records needed by HSE workflows
-- HSE training, training attendance and employee training history
-- HSE inspections and non-conformity / corrective-action tracking
+- Employee directory/reference records required by HSE workflows
+- HSE training and training history
+- HSE inspections and non-conformity/corrective-action tracking
 - Fire safety and emergency management
 - Incident and near-miss reporting
-- PPE profiles, issuance and returns
+- PPE records
 - HSE inventory, item registration, stock receiving, balances and issuance
 - HSE audits, compliance and CAP tracking
-- HSE meetings and safety committee / WST records
+- HSE meetings and safety committee/WST records
 
-### Excluded from this repository
-HR-only attendance, leave, shift roster, overtime, advance salary and attendance/leave reports.
+HR-only attendance, leave, shift roster, overtime, advance salary and attendance/leave reports are out of scope. Employee master/reference data remains because HSE workflows depend on it.
 
-Employee reference data and HSE training history are not considered HR-only and must be preserved where they support HSE records.
+## Roles and permissions
 
-## Access workflow
-- HSE_TEAM: HSE operational entry and stock receiving/issuance as authorized.
-- HOD: department-level review and approval.
-- GM: monitoring role (existing backend ADMIN role is presented as GM).
+- **HSE_TEAM:** operational HSE entry, item registration, stock receiving and stock issuance, subject to backend authorization.
+- **HOD:** department-level review and approval; may issue stock only within the authorized department.
+- **GM:** monitoring/read-only role. The existing backend role `ADMIN` is displayed as GM.
 
-The detailed permissions must be enforced by the backend, not only hidden in the interface.
+The frontend menu is not a security boundary. Every permission must also be enforced by backend middleware and route handlers.
 
 ## Technology
-- Frontend: React + Vite
-- Backend: Node.js + Express
-- Database: PostgreSQL
 
-## Environment setup
-Copy `server/.env.example` to `server/.env` and provide local credentials. Never commit `.env` or production secrets.
+- Frontend: React 19 + Vite
+- Backend: Node.js + Express 5
+- Database: PostgreSQL
+- Backend default port: 5001
+- Frontend default development port: 5173
+- Database name used by the application: `cfl_hse_db`
+
+## Local setup
+
+### 1. Frontend
+
+```bash
+npm ci
+npm run dev
+```
+
+### 2. Backend
+
+```bash
+cd server
+npm ci
+cp .env.example .env
+```
+
+Update `server/.env` with your own PostgreSQL credentials and a long random `JWT_SECRET`, then start:
+
+```bash
+npm run dev
+```
+
+### 3. Database
+
+Create the PostgreSQL database `cfl_hse_db`, then review and execute the SQL files in `server/database/` in the required dependency order for your environment. Back up any existing database before applying schema or seed scripts. These migration instructions do not authorize dropping or resetting existing data.
+
+## Automated checks
+
+GitHub Actions workflow `.github/workflows/ci.yml` runs:
+- Frontend dependency installation, production build and ESLint.
+- Backend dependency installation and JavaScript syntax checks.
+
+A successful frontend build does not verify database connectivity, authentication, authorization, or end-to-end workflows.
+
+## Known implementation limitations
+
+- Training, inspections, incidents, non-conformities and PPE pages currently use the shared local-records/localStorage approach; they are not yet fully backed by dedicated database APIs.
+- Inventory, item registration and approval flows use backend APIs.
+- Local development currently expects the backend at `http://localhost:5001/api`; configure a production API base URL before deployment.
+- Verify the complete SQL setup, user roles, route permissions, file imports, and real database workflows before production use.
 
 ## Migration safety
-- The source repository is not modified by this migration.
-- No database tables or records are dropped as part of repository separation.
-- Review dependencies and run frontend/backend tests before deploying this project.
 
-## Migration status
-Repository initialized. Source-code migration and HSE-only route cleanup are in progress; this README does not claim that the application is deployable yet.
+- The original `Hse-Management` repository is not modified by this migration.
+- No database tables or records are dropped as part of repository separation.
+- Never commit `.env`, access tokens, database passwords, or production secrets.
+- If credentials were previously committed to the old repository, rotate them independently.
