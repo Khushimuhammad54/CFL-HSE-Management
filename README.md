@@ -73,8 +73,9 @@ Create the PostgreSQL database `cfl_hse_db`, then review and execute the SQL fil
 ## Automated checks
 
 GitHub Actions workflow `.github/workflows/ci.yml` runs:
-- Frontend dependency installation, production build and ESLint.
-- Backend dependency installation, ESLint and JavaScript syntax checks.
+- Frontend dependency installation and production build.
+- ESLint checks across the JavaScript/JSX project files.
+- Backend dependency installation and JavaScript syntax checks.
 
 A successful frontend build does not verify database connectivity, authentication, authorization, or end-to-end workflows.
 
