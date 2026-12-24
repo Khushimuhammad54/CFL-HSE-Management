@@ -5,11 +5,9 @@ import "./App.css";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Employees from "./pages/Employees";
-import Attendance from "./pages/Attendance";
 import Inspections from "./pages/Inspections";
 import NonConformities from "./pages/NonConformities";
 import Training from "./pages/Training";
-import ShiftRoster from "./pages/ShiftRoster";
 import FireSafety from "./pages/FireSafety";
 import Incidents from "./pages/Incidents";
 import PPE from "./pages/PPE";
@@ -18,11 +16,7 @@ import Inventory from "./pages/Inventory";
 import ItemRegistration from "./pages/ItemRegistration";
 import HODApprovals from "./pages/HODApprovals";
 
-import LeaveManagement from "./pages/LeaveManagement";
-import LeaveApprovals from "./pages/LeaveApprovals";
 
-import OvertimeManagement from "./pages/overtime/OvertimeManagement";
-import OvertimeApprovals from "./pages/overtime/OvertimeApprovals";
 
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
@@ -118,15 +112,6 @@ function App() {
         ADMIN: [
             "Dashboard",
             "Employees",
-            "Attendance",
-            "Leave Management",
-            "Leave Approvals",
-            "Shift Roster",
-            "Overtime Approvals",
-            "Advance Salary",
-            "Advance Salary Approvals",
-            "Attendance & Leave Reports",
-
             "Internal Audits",
             "External Audits",
 
@@ -181,12 +166,6 @@ function App() {
         HSE_TEAM: [
             "Dashboard",
             "Employees",
-            "Attendance",
-            "Leave Management",
-            "Shift Roster",
-            "Overtime Management",
-            "Advance Salary",
-
             "Internal Audits",
             "External Audits",
 
@@ -240,15 +219,6 @@ function App() {
         HOD: [
             "Dashboard",
             "Employees",
-            "Attendance",
-            "Leave Management",
-            "Leave Approvals",
-            "Shift Roster",
-            "Overtime Approvals",
-            "Advance Salary",
-            "Advance Salary Approvals",
-            "Attendance & Leave Reports",
-
             "HOD Approvals",
 
             "Item Registration",
@@ -279,36 +249,6 @@ function App() {
 
         Employees: (
             <Employees currentUser={currentUser} />
-        ),
-
-        Attendance: (
-            <Attendance currentUser={currentUser} />
-        ),
-
-        "Leave Management": (
-            <LeaveManagement currentUser={currentUser} />
-        ),
-
-        "Leave Approvals": (
-            <LeaveApprovals currentUser={currentUser} />
-        ),
-
-        "Shift Roster": (
-            <ShiftRoster currentUser={currentUser} />
-        ),
-
-        "Overtime Management": (
-            <OvertimeManagement
-                currentUser={currentUser}
-                role={role}
-            />
-        ),
-
-        "Overtime Approvals": (
-            <OvertimeApprovals
-                currentUser={currentUser}
-                role={role}
-            />
         ),
 
         "Fire Safety Inspections": (
