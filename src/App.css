@@ -1,0 +1,854 @@
+/* =========================================
+   CFL HSE MANAGEMENT SYSTEM - APP STYLES
+   Clean consolidated stylesheet
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Main application layout */
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.sidebar {
+    width: 250px;
+    flex: 0 0 250px;
+    background: #172554;
+    color: #fff;
+    padding: 18px 14px;
+    overflow-y: auto;
+}
+
+.sidebar-logo {
+    text-align: center;
+    padding: 12px 8px 18px;
+    margin-bottom: 14px;
+}
+
+.cfl-sidebar-logo {
+    width: 115px;
+    height: 100px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+.sidebar-logo h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.sidebar-logo p {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 8px 5px;
+}
+
+.sidebar .menu-item {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    background: transparent;
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sidebar .menu-item:hover {
+    background: #263b70;
+    border-color: #3b82f6;
+}
+
+.sidebar .menu-item.active {
+    background: #2563eb;
+    border-color: #3b82f6;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.sidebar .menu-item:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+/* Main content and navbar */
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.navbar {
+    height: 75px;
+    min-height: 75px;
+    width: 100%;
+    padding: 8px 22px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.cfl-navbar-logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.navbar-title h2,
+.navbar h2 {
+    margin: 0;
+    color: #17365d;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.navbar-title p,
+.navbar p {
+    margin: 3px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+}
+
+.navbar-user-info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    gap: 4px;
+}
+
+.navbar-user-info span {
+    color: #17365d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.navbar-user-info small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #17365d;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    flex: 0 0 auto;
+}
+
+/* Dashboard */
+.dashboard {
+    padding: 24px;
+}
+
+.dashboard h1 {
+    color: #172554;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.dashboard > p {
+    color: #64748b;
+    margin-bottom: 22px;
+}
+
+.stats-container,
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    min-width: 0;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card-info p {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.stat-card-info h2 {
+    color: #1e40af;
+    font-size: 27px;
+}
+
+.stat-card-icon {
+    font-size: 30px;
+}
+
+/* Forms */
+.employee-form {
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.employee-form input,
+.employee-form select,
+.employee-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    outline: none;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.employee-form textarea {
+    min-height: 90px;
+    resize: vertical;
+    grid-column: 1 / -1;
+}
+
+.employee-form input:focus,
+.employee-form select:focus,
+.employee-form textarea:focus {
+    border-color: #2563eb;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.employee-form button {
+    grid-column: 1 / -1;
+    padding: 13px 20px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.employee-form button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* Tables and records */
+.employee-table {
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    overflow-x: auto;
+}
+
+.employee-table h2 {
+    color: #172554;
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.employee-table > input {
+    width: 100%;
+    max-width: 420px;
+    padding: 13px 16px;
+    margin: 5px 0 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    outline: none;
+    font-size: 14px;
+}
+
+.employee-table > input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.employee-table table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.employee-table th {
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.employee-table th,
+.employee-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.employee-table tr:hover td {
+    background: #f8fafc;
+}
+
+.employee-table td button {
+    margin: 3px 7px 3px 0;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.employee-table td button:first-child {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.employee-table td button:last-child {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.employee-table td button:hover {
+    opacity: 0.8;
+}
+
+.employee-table form > button {
+    padding: 12px 20px;
+    margin: 8px 10px 8px 0;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.employee-table form > button:hover {
+    background: #1d4ed8;
+}
+
+/* Reusable record module form */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 14px;
+}
+
+.form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Responsive layouts */
+@media (max-width: 1100px) {
+    .stats-container,
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 190px;
+        flex-basis: 190px;
+        padding: 12px 9px;
+    }
+
+    .cfl-sidebar-logo {
+        width: 85px;
+        height: 75px;
+    }
+
+    .sidebar-logo h2 {
+        font-size: 20px;
+    }
+
+    .sidebar-logo p {
+        font-size: 12px;
+    }
+
+    .sidebar nav {
+        gap: 5px;
+        padding: 6px 2px;
+    }
+
+    .sidebar .menu-item {
+        min-height: 40px;
+        padding: 9px 10px;
+        font-size: 13px;
+    }
+
+    .navbar {
+        padding: 8px 12px;
+    }
+
+    .cfl-navbar-logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .navbar-brand {
+        gap: 8px;
+    }
+
+    .navbar-title h2,
+    .navbar h2 {
+        font-size: 15px;
+    }
+
+    .navbar-title p,
+    .navbar p {
+        font-size: 11px;
+    }
+
+    .navbar-user-info {
+        display: none;
+    }
+
+    .dashboard {
+        padding: 18px;
+    }
+
+    .employee-table {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 560px) {
+    .app-layout {
+        align-items: stretch;
+    }
+
+    .sidebar {
+        width: 145px;
+        flex-basis: 145px;
+        padding: 10px 6px;
+    }
+
+    .sidebar-logo {
+        padding: 8px 2px 12px;
+    }
+
+    .cfl-sidebar-logo {
+        width: 68px;
+        height: 65px;
+    }
+
+    .sidebar-logo h2 {
+        font-size: 16px;
+    }
+
+    .sidebar-logo p {
+        font-size: 10px;
+    }
+
+    .sidebar .menu-item {
+        padding: 8px 7px;
+        font-size: 11px;
+    }
+
+    .navbar {
+        height: 68px;
+        min-height: 68px;
+        gap: 6px;
+        padding: 6px 8px;
+    }
+
+    .cfl-navbar-logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    .navbar-title h2,
+    .navbar h2 {
+        font-size: 12px;
+    }
+
+    .navbar-title p,
+    .navbar p {
+        font-size: 10px;
+    }
+
+    .user-avatar {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .dashboard {
+        padding: 14px;
+    }
+
+    .dashboard h1 {
+        font-size: 22px;
+    }
+
+    .stats-container,
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .employee-form,
+    .form-grid {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .employee-form textarea,
+    .employee-form button {
+        grid-column: auto;
+    }
+
+    .employee-table {
+        padding: 14px;
+    }
+}
+
+/* =================================
+   INVENTORY MANAGEMENT
+================================= */
+
+.inventory-page {
+    padding: 25px;
+}
+
+.inventory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.inventory-header h1 {
+    color: #172554;
+    font-size: 27px;
+}
+
+.inventory-header p {
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.inventory-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.inventory-tabs button {
+    margin: 0;
+    padding: 10px 14px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 13px;
+}
+
+.inventory-tabs button:hover,
+.inventory-tabs button.selected {
+    background: #2563eb;
+    color: #fff;
+}
+
+.inventory-success,
+.inventory-error {
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.inventory-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.inventory-error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.inventory-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.inventory-page .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.inventory-page .employee-table {
+    margin-bottom: 22px;
+}
+
+@media (max-width: 768px) {
+    .inventory-page {
+        padding: 15px;
+    }
+
+    .inventory-tabs {
+        gap: 6px;
+    }
+
+    .inventory-tabs button {
+        font-size: 12px;
+        padding: 9px 10px;
+    }
+}
+
+/* ==============================
+   CFL NAVBAR COMPLETE FIX
+============================== */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    height: auto;
+    padding: 12px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    box-sizing: border-box;
+    position: relative;
+    overflow: visible;
+    z-index: 100;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.navbar-left h2 {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #172554;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    min-width: 0;
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-avatar {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.navbar-user-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+}
+
+.navbar-user-info strong {
+    color: #172554;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.navbar-user-info span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.logout-btn {
+    min-height: 38px;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 7px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+}
+
+/* Main layout correction */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    overflow: visible;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* Responsive Navbar */
+
+@media (max-width: 768px) {
+    .navbar {
+        min-height: 70px;
+        padding: 10px 14px;
+        flex-wrap: wrap;
+    }
+
+    .navbar-left h2 {
+        font-size: 16px;
+    }
+
+    .navbar-right {
+        gap: 10px;
+    }
+
+    .navbar-user {
+        gap: 8px;
+    }
+
+    .navbar-avatar {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 15px;
+    }
+
+    .navbar-user-info strong {
+        font-size: 12px;
+    }
+
+    .navbar-user-info span {
+        font-size: 11px;
+    }
+
+    .logout-btn {
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+}
