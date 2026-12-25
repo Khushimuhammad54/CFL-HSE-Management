@@ -53,8 +53,12 @@ router.post("/", verifyToken, allowRoles(...writableRoles), async (req, res) => 
         const b = req.body;
         const result = await pool.query(
             `INSERT INTO hse_training_records
-                (employee_name, department_name, training_title, trainer, training_date, duration, status, created_by)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+                (employee_name, department_name, department_id, training_title, trainer, training_date, duration, status, created_by)
+             VALUES (
+                $1, $2,
+                (SELECT id FROM departments WHERE LOWER(BTRIM(name)) = LOWER(BTRIM($2)) LIMIT 1),
+                $3,$4,$5,$6,$7,$8
+             )
              RETURNING id, employee_name AS "employeeName", department_name AS department,
                        training_title AS "trainingTitle", trainer, training_date AS "trainingDate",
                        duration, status, created_at AS "createdAt"`,
