@@ -20,6 +20,7 @@ import stockBalanceRoutes from "./routes/stockBalance.js";
 import stockIssuanceRoutes from "./routes/stockIssuance.js";
 import stockReportsRoutes from "./routes/stockReports.js";
 import departmentsRoutes from "./routes/departments.js";
+import trainingRoutes from "./routes/training.js";
 
 // =====================================
 // AUTHENTICATION MIDDLEWARE
@@ -67,6 +68,9 @@ app.use("/api/users", usersRoutes);
 // =====================================
 
 app.use("/api/employees", employeesRoutes);
+
+// HSE TRAINING RECORDS
+app.use("/api/training", trainingRoutes);
 
 // =====================================
 // DEPARTMENT MANAGEMENT
@@ -216,6 +220,7 @@ app.listen(PORT, () => {
     console.log(`Auth API: http://localhost:${PORT}/api/auth`);
     console.log(`Users API: http://localhost:${PORT}/api/users`);
     console.log(`Employees API: http://localhost:${PORT}/api/employees`);
+    console.log(`Training API: http://localhost:${PORT}/api/training`);
     console.log(`Departments API: http://localhost:${PORT}/api/departments`);
 
 
