@@ -26,7 +26,10 @@ router.get("/", verifyToken, allowRoles(...readableRoles), async (req, res) => {
                 return res.status(403).json({ success: false, message: "HOD department information is missing." });
             }
             params.push(req.user.departmentId);
-            filter = "WHERE department_id = $1";
+            filter = `WHERE department_id = $1
+                OR LOWER(BTRIM(department_name)) = (
+                    SELECT LOWER(BTRIM(name)) FROM departments WHERE id = $1
+                )`;
         }
         const result = await pool.query(
             `SELECT id, employee_id AS "employeeId", employee_name AS "employeeName",
@@ -51,21 +54,28 @@ router.post("/", verifyToken, allowRoles(...writableRoles), async (req, res) => 
     }
     try {
         const b = req.body;
+        const departmentResult = await pool.query(
+            "SELECT id FROM departments WHERE LOWER(BTRIM(name)) = LOWER(BTRIM($1)) AND is_active = true LIMIT 1",
+            [b.department.trim()]
+        );
+        if (!departmentResult.rows.length) {
+            return res.status(400).json({ success: false, message: "Department must match an active department in Department Management." });
+        }
         const result = await pool.query(
             `INSERT INTO hse_training_records
                 (employee_name, department_name, department_id, training_title, trainer, training_date, duration, status, created_by)
              VALUES (
                 $1, $2,
-                (SELECT id FROM departments WHERE LOWER(BTRIM(name)) = LOWER(BTRIM($2)) LIMIT 1),
-                $3,$4,$5,$6,$7,$8
+                $3,
+                $4,$5,$6,$7,$8,$9
              )
              RETURNING id, employee_name AS "employeeName", department_name AS department,
                        training_title AS "trainingTitle", trainer, training_date AS "trainingDate",
                        duration, status, created_at AS "createdAt"`,
             [
-                b.employeeName.trim(), b.department.trim(), b.trainingTitle.trim(),
-                b.trainer.trim(), b.trainingDate, String(b.duration ?? "").trim() || null,
-                b.status, req.user.username
+                b.employeeName.trim(), b.department.trim(), departmentResult.rows[0].id,
+                b.trainingTitle.trim(), b.trainer.trim(), b.trainingDate,
+                String(b.duration ?? "").trim() || null, b.status, req.user.username
             ]
         );
         return res.status(201).json({ success: true, message: "Training record saved.", record: result.rows[0] });
