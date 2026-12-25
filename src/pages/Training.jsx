@@ -20,8 +20,14 @@ function Training() {
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
-    const role = localStorage.getItem("role");
-    const canManage = role === "HSE_TEAM";
+    const currentUser = (() => {
+        try {
+            return JSON.parse(localStorage.getItem("user") || "{}");
+        } catch {
+            return {};
+        }
+    })();
+    const canManage = currentUser.role === "HSE_TEAM";
 
     async function loadRecords() {
         setLoading(true);
