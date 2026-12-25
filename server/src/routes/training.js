@@ -92,18 +92,26 @@ router.put("/:id", verifyToken, allowRoles(...writableRoles), async (req, res) =
     }
     try {
         const b = req.body;
+        const departmentResult = await pool.query(
+            "SELECT id FROM departments WHERE LOWER(BTRIM(name)) = LOWER(BTRIM($1)) AND is_active = true LIMIT 1",
+            [b.department.trim()]
+        );
+        if (!departmentResult.rows.length) {
+            return res.status(400).json({ success: false, message: "Department must match an active department in Department Management." });
+        }
         const result = await pool.query(
             `UPDATE hse_training_records
-             SET employee_name=$1, department_name=$2, training_title=$3, trainer=$4,
-                 training_date=$5, duration=$6, status=$7, updated_at=NOW()
-             WHERE id=$8
+             SET employee_name=$1, department_name=$2, department_id=$3,
+                 training_title=$4, trainer=$5, training_date=$6,
+                 duration=$7, status=$8, updated_at=NOW()
+             WHERE id=$9
              RETURNING id, employee_name AS "employeeName", department_name AS department,
                        training_title AS "trainingTitle", trainer, training_date AS "trainingDate",
                        duration, status, updated_at AS "updatedAt"`,
             [
-                b.employeeName.trim(), b.department.trim(), b.trainingTitle.trim(),
-                b.trainer.trim(), b.trainingDate, String(b.duration ?? "").trim() || null,
-                b.status, id
+                b.employeeName.trim(), b.department.trim(), departmentResult.rows[0].id,
+                b.trainingTitle.trim(), b.trainer.trim(), b.trainingDate,
+                String(b.duration ?? "").trim() || null, b.status, id
             ]
         );
         if (!result.rowCount) return res.status(404).json({ success: false, message: "Training record not found." });
