@@ -68,7 +68,18 @@ npm run dev
 
 ### 3. Database
 
-Create the PostgreSQL database `cfl_hse_db`, then review and execute the SQL files in `server/database/` in the required dependency order for your environment. Back up any existing database before applying schema or seed scripts. These migration instructions do not authorize dropping or resetting existing data.
+Create the PostgreSQL database `cfl_hse_db`. For a fresh installation, review and apply the SQL files in this order:
+
+1. `schema.sql`
+2. `seed.sql`
+3. `employees.sql`
+4. `user_management.sql`
+5. `item_master.sql`
+6. `item_approval.sql`
+7. `hse_workflow_compatibility.sql`
+8. `training.sql`
+
+The compatibility and training scripts are additive and safe to re-run. For an existing database, first take a verified backup, inspect the current schema, and apply only the reviewed additive migrations. Do not replay the fresh-install scripts blindly against a live database.
 
 ## Automated checks
 
@@ -81,7 +92,8 @@ A successful frontend build does not verify database connectivity, authenticatio
 
 ## Known implementation limitations
 
-- Training, inspections, incidents, non-conformities and PPE pages currently use the shared local-records/localStorage approach; they are not yet fully backed by dedicated database APIs.
+- Training now has a PostgreSQL table and authenticated CRUD API. HSE_TEAM can create/update/delete records; HOD and GM can view records (HOD results are department-scoped when department names match the department master).
+- Inspections, incidents, non-conformities and PPE pages still use the shared local-records/localStorage approach; dedicated database APIs are pending. Existing browser localStorage training records are not automatically imported into PostgreSQL.
 - Inventory, item registration and approval flows use backend APIs.
 - Local development currently expects the backend at `http://localhost:5001/api`; configure a production API base URL before deployment.
 - Verify the complete SQL setup, user roles, route permissions, file imports, and real database workflows before production use.
